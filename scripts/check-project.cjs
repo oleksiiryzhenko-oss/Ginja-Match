@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const config = require("../app.config.js")({
   config: require("../app.json").expo,
 });
-assert.equal(config.android.package, "com.ginjamatch.app");
+assert.equal(config.android.package, "com.ginjamatch.android");
 assert.ok(typeof config.name === "string" && config.name.trim(), "App name is required");
 assert.ok(fs.existsSync(config.icon.replace("./", "")));
 const release = process.argv.includes("--release");
@@ -14,7 +14,7 @@ if (release) {
   );
   assert.ok(
     config.extra.services.firebaseConfigured,
-    "Add app/google-services.json for com.ginjamatch.app before the first release.",
+    "Add app/google-services.json for com.ginjamatch.android before the first release.",
   );
   assert.ok(
     config.extra.services.appsFlyerDevKey,

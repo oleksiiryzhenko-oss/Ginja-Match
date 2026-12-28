@@ -48,7 +48,7 @@ module.exports = ({ config }) => {
     updates: projectId
       ? {
           enabled: true,
-          requestHeaders: { "expo-channel-name": "production" },
+          requestHeaders: config.updates.requestHeaders,
           url: `https://u.expo.dev/${projectId}`,
           checkAutomatically: "NEVER",
           fallbackToCacheTimeout: 0,

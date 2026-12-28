@@ -54,6 +54,11 @@
       "./plugins/withReleaseSigning",
       "./plugins/withAdaptiveIconInset"
     ],
+    "updates": {
+      "requestHeaders": {
+        "expo-channel-name": "production1"
+      }
+    },
     "runtimeVersion": {
       "policy": "appVersion"
     },

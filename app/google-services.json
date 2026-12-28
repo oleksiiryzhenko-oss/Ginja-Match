@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "562785201888",
-    "project_id": "ginja-match",
-    "storage_bucket": "ginja-match.firebasestorage.app"
+    "project_number": "1074210288622",
+    "project_id": "ginja-club",
+    "storage_bucket": "ginja-club.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:562785201888:android:9bbc38fa3855730a3dea85",
+        "mobilesdk_app_id": "1:1074210288622:android:f65f0bcba52a68627514ff",
         "android_client_info": {
-          "package_name": "com.ginjamatch.app"
+          "package_name": "com.ginjamatch.android"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC4wN0qtGAQ9lWtpYe1RtYxHdJq0xlhOvM"
+          "current_key": "AIzaSyCnhxsmoUohSLTSfLodEWi-u_zW_kej1Pk"
         }
       ],
       "services": {

@@ -1,5 +1,5 @@
 import React from "react";
-import { StatusBar, View, Text } from "react-native";
+import { Linking, StatusBar, View, Text } from "react-native";
 import { NavigationContainer, DarkTheme } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
@@ -12,6 +12,12 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react-native";
 import { AppProvider, useApp } from "./src/context/AppContext";
+import {
+  navigationRef,
+  onNavigationReady,
+  handleAppLink,
+  setAppDataReady,
+} from "./src/utils/navigationRef";
 import colors from "./src/utils/colors";
 import { Button } from "./src/components/UI";
 import PreviewScreen from "./src/screens/PreviewScreen";
@@ -86,10 +92,28 @@ function Tabs() {
   );
 }
 function Root() {
-  const { storageError, retrySave } = useApp();
+  const { ready, storageError, retrySave } = useApp();
+  React.useEffect(() => {
+    setAppDataReady(ready);
+    return () => setAppDataReady(false);
+  }, [ready]);
+
+  React.useEffect(() => {
+    let active = true;
+    const subscription = Linking.addEventListener("url", ({ url }) => handleAppLink(url));
+    Linking.getInitialURL()
+      .then((url) => {
+        if (active) handleAppLink(url);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
   return (
     <>
-      <NavigationContainer theme={theme}>
+      <NavigationContainer theme={theme} ref={navigationRef} onReady={onNavigationReady}>
         <Stack.Navigator
           initialRouteName="Preview"
           screenOptions={{
